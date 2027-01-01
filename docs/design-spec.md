@@ -85,7 +85,7 @@ Justification : palette « Sahara premium » inspirée des dunes de l'Adrar et d
 ├──────────────────────────────────────────────────────────┤
 │  HERO photo plein écran                                   │
 │  « Votre prochain séjour, du Sahara à l'Atlantique. »     │
-│  14 hôtels · 9 destinations · 8,8/10                      │
+│  21 hôtels · 9 destinations · 8,7/10                      │
 │ ┌──────────────────────────────────────────────────────┐ │
 │ │ Destination │ Arrivée │ Départ │ Voyageurs │ Ch. │[Rechercher]│
 │ └──────────────────────────────────────────────────────┘ │

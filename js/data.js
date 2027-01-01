@@ -1,7 +1,9 @@
 /* =========================================================
    StayFinder — data.js
-   Données de démonstration (hôtels FICTIFS, projet académique).
-   Aucun de ces établissements n'existe réellement.
+   Données de démonstration (projet académique).
+   - Nouakchott : 10 vrais hôtels, informations et photos issues d'Umsiyeti ;
+     notes, chambres, prix et disponibilités indicatifs.
+   - Autres villes : hôtels FICTIFS.
    Prix en ouguiya (MRU) par nuit.
    ========================================================= */
 
@@ -45,38 +47,151 @@ const TESTIMONIALS = [
 ];
 
 /* ---------------------------------------------------------
-   Hôtels — au moins 12 (ici 14), chacun avec ses chambres.
+   Hôtels — au moins 12 (ici 21), chacun avec ses chambres.
    pricePerNight de l'hôtel = prix de la chambre la moins chère.
    discount = réduction en % (offre spéciale), 0 sinon.
+   source = origine des informations (hôtels réels) ; reviews = 0 → pas d'avis affichés.
    --------------------------------------------------------- */
 const HOTELS = [
+  /* ---- Nouakchott : vrais établissements, d'après leurs fiches sur Umsiyeti
+     (umsiyeti.com/en/hotels/nouakchott) : nom, étoiles, description, équipements et photos.
+     Les notes, les chambres, les prix et les disponibilités sont INDICATIFS (démonstration). ---- */
   {
-    id: "h01", name: "Dunes d'Or Palace", city: "Nouakchott", country: "Mauritanie",
-    category: "Hôtel", stars: 5, rating: 9.2, reviews: 684, discount: 0, featured: true,
-    address: "Avenue de la Corniche, Tevragh Zeina",
-    shortDescription: "Palace contemporain face à l'Atlantique, piscine lagon et spa.",
-    description: "Le Dunes d'Or Palace associe l'hospitalité mauritanienne à un confort cinq étoiles. Situé sur la corniche de Tevragh Zeina, il propose une grande piscine lagon, un spa aux huiles d'argan, deux restaurants et des chambres spacieuses avec vue sur l'océan. Idéal pour les voyageurs d'affaires comme pour les séjours en famille.",
-    facilities: ["wifi", "piscine", "parking", "spa", "restaurant", "clim", "salle-sport", "navette"],
-    images: ["hotels/dunes-dor-pool.jpg", "hotels/grand-lobby.jpg", "hotels/restaurant.jpg", "hotels/spa.jpg", "hotels/fitness.jpg"],
+    id: "nkc01", name: "MH Hotel", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 5, rating: 9.0, reviews: 0, discount: 0, featured: true,
+    address: "Nouakchott",
+    shortDescription: "Hôtel 5 étoiles moderne avec salle de sport, restaurant et navette aéroport.",
+    description: "Le MH Hotel propose des hébergements climatisés équipés d'un bureau, d'une machine à café, d'un minibar, d'un coffre-fort, d'une télévision à écran plat et d'une salle de bain privative avec douche. Les articles de toilette, les serviettes et le linge de lit sont fournis, et certaines chambres disposent d'un coin salon. Un petit-déjeuner buffet, continental ou américain est servi sur place.",
+    facilities: ["wifi", "navette", "salle-sport", "restaurant", "clim"],
+    images: ["hotels/nouakchott/mh-2.jpg", "hotels/nouakchott/mh-1.jpg", "hotels/nouakchott/mh-3.jpg", "hotels/nouakchott/mh-5.jpg", "hotels/nouakchott/mh-6.jpg", "hotels/nouakchott/mh-4.jpg"],
     rooms: [
-      { id: "h01-r1", name: "Chambre Deluxe vue ville", image: "rooms/deluxe.jpg", capacity: 2, beds: "1 lit king size", size: 32, pricePerNight: 6500, available: 6, amenities: ["Wi-Fi", "Minibar", "Bureau"] },
-      { id: "h01-r2", name: "Chambre Prestige vue océan", image: "rooms/premium.jpg", capacity: 2, beds: "1 lit king size", size: 38, pricePerNight: 8200, available: 2, amenities: ["Balcon", "Vue mer", "Machine à café"] },
-      { id: "h01-r3", name: "Suite Familiale", image: "rooms/city-suite.jpg", capacity: 4, beds: "1 lit king + 2 lits simples", size: 60, pricePerNight: 12500, available: 3, amenities: ["Salon", "2 salles de bain", "Vue mer"] }
+      { id: "nkc01-r1", name: "Chambre Deluxe", image: "hotels/nouakchott/mh-1.jpg", capacity: 2, beds: "1 lit king size", size: 30, pricePerNight: 5500, available: 5, amenities: ["Machine à café", "Minibar", "Coffre-fort"] },
+      { id: "nkc01-r2", name: "Suite Junior avec salon", image: "hotels/nouakchott/mh-3.jpg", capacity: 3, beds: "1 lit king + canapé-lit", size: 42, pricePerNight: 7500, available: 2, amenities: ["Coin salon", "Bureau", "Douche à l'italienne"] }
     ]
   },
   {
-    id: "h02", name: "Atlantique Suites", city: "Nouakchott", country: "Mauritanie",
-    category: "Appartement", stars: 4, rating: 8.6, reviews: 312, discount: 15, featured: false,
-    address: "Rue 42-100, Ksar",
-    shortDescription: "Appartements lumineux avec cuisine, à 10 min de l'aéroport.",
-    description: "Atlantique Suites propose des appartements modernes entièrement équipés, parfaits pour les longs séjours. Chaque logement dispose d'une cuisine, d'un salon et d'un accès Wi-Fi haut débit. Une navette gratuite relie la résidence à l'aéroport international Oumtounsy.",
-    facilities: ["wifi", "parking", "clim", "navette", "cuisine"],
-    images: ["hotels/atlantique-facade.jpg", "hotels/apartment-living.jpg", "hotels/apartment-lounge.jpg", "hotels/suite-lounge.jpg", "hotels/bathroom.jpg"],
+    id: "nkc02", name: "FASQ Hotel", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 5, rating: 9.0, reviews: 0, discount: 5, featured: true,
+    address: "Nouakchott",
+    shortDescription: "Établissement de luxe au design moderne : spa, piscine intérieure et trois restaurants.",
+    description: "L'hôtel FASQ est un établissement luxueux au design moderne et aux services haut de gamme. Il propose 130 chambres et suites confortables, plusieurs restaurants (Le Boulevard, The View au 6e étage, The Pearl en rooftop), le Lamar Spa avec hammam, sauna et salle de sport, une piscine intérieure, des salles de réunion et une navette aéroport (environ 25 minutes).",
+    facilities: ["wifi", "spa", "piscine", "salle-sport", "restaurant", "parking", "clim", "navette"],
+    images: ["hotels/nouakchott/fasq-1.jpg", "hotels/nouakchott/fasq-2.jpg", "hotels/nouakchott/fasq-3.jpg", "hotels/nouakchott/fasq-4.jpg"],
     rooms: [
-      { id: "h02-r1", name: "Studio Confort", image: "rooms/bright.jpg", capacity: 2, beds: "1 lit double", size: 30, pricePerNight: 3800, available: 5, amenities: ["Kitchenette", "Wi-Fi", "Lave-linge"] },
-      { id: "h02-r2", name: "Appartement 2 chambres", image: "rooms/city.jpg", capacity: 4, beds: "1 lit double + 2 lits simples", size: 70, pricePerNight: 6200, available: 2, amenities: ["Cuisine", "Salon", "Balcon"] }
+      { id: "nkc02-r1", name: "Chambre Standard", image: "hotels/nouakchott/fasq-2.jpg", capacity: 2, beds: "1 lit king size", size: 32, pricePerNight: 6500, available: 6, amenities: ["Bureau", "Room service", "Climatisation"] },
+      { id: "nkc02-r2", name: "Junior Suite", image: "hotels/nouakchott/fasq-3.jpg", capacity: 3, beds: "1 lit king + canapé", size: 48, pricePerNight: 9000, available: 3, amenities: ["Salon", "Accès spa", "Vue ville"] },
+      { id: "nkc02-r3", name: "Suite Prestige", image: "hotels/nouakchott/fasq-4.jpg", capacity: 4, beds: "1 lit king + canapé-lit", size: 65, pricePerNight: 12500, available: 1, amenities: ["Grand salon", "Dressing", "Accès spa"] }
     ]
   },
+  {
+    id: "nkc03", name: "Sheraton Nouakchott", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 5, rating: 9.0, reviews: 0, discount: 0, featured: true,
+    address: "Nouakchott",
+    shortDescription: "Deux piscines, terrasse, sauna, salle de sport et jardin.",
+    description: "Le Sheraton Nouakchott propose un service d'étage, un restaurant et une terrasse. Les clients profitent d'une piscine extérieure ouverte toute l'année, d'une salle de sport, d'un sauna et d'un jardin. Les chambres climatisées comprennent un coin salon, une télévision par satellite, un coffre-fort, une bouilloire et une salle de bain avec bidet et sèche-cheveux ; certaines ont un balcon ou une vue sur la ville. Petit-déjeuner buffet sur place.",
+    facilities: ["wifi", "piscine", "navette", "restaurant", "salle-sport", "spa", "clim"],
+    images: ["hotels/nouakchott/sheraton-1.jpg", "hotels/nouakchott/sheraton-2.jpg", "hotels/nouakchott/sheraton-3.jpg", "hotels/nouakchott/sheraton-5.jpg", "hotels/nouakchott/sheraton-6.jpg", "hotels/nouakchott/sheraton-4.jpg"],
+    rooms: [
+      { id: "nkc03-r1", name: "Chambre Deluxe King", image: "hotels/nouakchott/sheraton-3.jpg", capacity: 2, beds: "1 lit king size", size: 34, pricePerNight: 8000, available: 6, amenities: ["Balcon", "Bouilloire", "Coffre-fort"] },
+      { id: "nkc03-r2", name: "Chambre Club vue ville", image: "hotels/nouakchott/sheraton-5.jpg", capacity: 2, beds: "1 lit king size", size: 38, pricePerNight: 9500, available: 3, amenities: ["Vue ville", "Coin salon", "Sèche-cheveux"] },
+      { id: "nkc03-r3", name: "Suite Exécutive", image: "hotels/nouakchott/sheraton-4.jpg", capacity: 3, beds: "1 lit king + canapé-lit", size: 60, pricePerNight: 14000, available: 1, amenities: ["Bureau", "Salon séparé", "Balcon"] }
+    ]
+  },
+  {
+    id: "nkc04", name: "Grand Plaza Nouakchott", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 4, rating: 8.5, reviews: 0, discount: 0, featured: false,
+    address: "Nouakchott",
+    shortDescription: "Hôtel 4 étoiles avec réception 24 h/24, conciergerie et parking gratuit.",
+    description: "Le Grand Plaza Nouakchott est un hôtel 4 étoiles qui propose une conciergerie, une bagagerie, une réception ouverte 24 h/24, une navette aéroport, un service d'étage et le Wi-Fi gratuit dans tout l'établissement. Toutes les chambres disposent d'une salle de bain privative avec douche, d'une télévision à écran plat et de la climatisation ; certaines ont un balcon. Petit-déjeuner servi sur demande.",
+    facilities: ["wifi", "navette", "parking", "clim"],
+    images: ["hotels/nouakchott/grand-plaza-1.jpg", "hotels/nouakchott/grand-plaza-2.jpg", "hotels/nouakchott/grand-plaza-5.jpg", "hotels/nouakchott/grand-plaza-3.jpg", "hotels/nouakchott/grand-plaza-6.jpg", "hotels/nouakchott/grand-plaza-4.jpg"],
+    rooms: [
+      { id: "nkc04-r1", name: "Chambre Double", image: "hotels/nouakchott/grand-plaza-5.jpg", capacity: 2, beds: "1 lit double", size: 24, pricePerNight: 3800, available: 6, amenities: ["Climatisation", "TV écran plat"] },
+      { id: "nkc04-r2", name: "Chambre Supérieure", image: "hotels/nouakchott/grand-plaza-2.jpg", capacity: 2, beds: "1 lit king size", size: 30, pricePerNight: 4500, available: 3, amenities: ["Balcon", "Non-fumeurs"] },
+      { id: "nkc04-r3", name: "Chambre Familiale", image: "hotels/nouakchott/grand-plaza-6.jpg", capacity: 4, beds: "1 lit double + 2 lits simples", size: 40, pricePerNight: 6200, available: 2, amenities: ["Espace famille", "Service d'étage"] }
+    ]
+  },
+  {
+    id: "nkc05", name: "Urban Hôtel Suites", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 4, rating: 8.5, reviews: 0, discount: 0, featured: false,
+    address: "Nouakchott",
+    shortDescription: "Suites équipées avec terrasse, bar et salon partagé.",
+    description: "L'Urban Hôtel Suites est un hôtel 4 étoiles doté d'un bar, d'un salon partagé, d'une réception 24 h/24, d'une navette aéroport et du Wi-Fi gratuit. Les logements comprennent la climatisation, un bureau, une machine à café, un réfrigérateur, un minibar, un coffre-fort, une télévision, une terrasse, une armoire, une bouilloire et une salle de bain avec bidet. Accès pour les personnes à mobilité réduite.",
+    facilities: ["wifi", "navette", "parking", "clim"],
+    images: ["hotels/nouakchott/urban-1.jpg", "hotels/nouakchott/urban-2.jpg", "hotels/nouakchott/urban-4.jpg", "hotels/nouakchott/urban-5.jpg", "hotels/nouakchott/urban-3.jpg", "hotels/nouakchott/urban-6.jpg"],
+    rooms: [
+      { id: "nkc05-r1", name: "Chambre Double", image: "hotels/nouakchott/urban-2.jpg", capacity: 2, beds: "1 lit double", size: 26, pricePerNight: 3900, available: 5, amenities: ["Terrasse", "Minibar"] },
+      { id: "nkc05-r2", name: "Chambre Twin Confort", image: "hotels/nouakchott/urban-5.jpg", capacity: 3, beds: "2 lits simples + fauteuils", size: 32, pricePerNight: 4700, available: 3, amenities: ["Coin salon", "Machine à café"] },
+      { id: "nkc05-r3", name: "Suite avec salon", image: "hotels/nouakchott/urban-4.jpg", capacity: 3, beds: "1 lit king + canapé", size: 45, pricePerNight: 5800, available: 2, amenities: ["Salon", "Réfrigérateur", "Terrasse"] }
+    ]
+  },
+  {
+    id: "nkc06", name: "Sunset Hôtel", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 4, rating: 8.5, reviews: 0, discount: 0, featured: false,
+    address: "Nouakchott",
+    shortDescription: "Piscine intérieure, salle de sport, restaurant et bar.",
+    description: "Le Sunset Hôtel propose la location de vélos, une terrasse, un restaurant et un bar. Cet hôtel 4 étoiles offre une conciergerie, une réception 24 h/24, une navette aéroport, un service d'étage et le Wi-Fi gratuit. Les chambres sont équipées de la climatisation, d'un bureau, d'une bouilloire, d'un réfrigérateur, d'un minibar, d'un coffre-fort, d'une télévision et d'une salle de bain avec bidet.",
+    facilities: ["wifi", "navette", "salle-sport", "restaurant", "parking", "clim", "piscine"],
+    images: ["hotels/nouakchott/sunset-1.jpg", "hotels/nouakchott/sunset-2.jpg", "hotels/nouakchott/sunset-3.jpg", "hotels/nouakchott/sunset-4.jpg", "hotels/nouakchott/sunset-5.jpg", "hotels/nouakchott/sunset-6.jpg"],
+    rooms: [
+      { id: "nkc06-r1", name: "Chambre Standard", image: "hotels/nouakchott/sunset-2.jpg", capacity: 2, beds: "1 lit double", size: 24, pricePerNight: 3600, available: 6, amenities: ["Bouilloire", "Minibar"] },
+      { id: "nkc06-r2", name: "Chambre Deluxe", image: "hotels/nouakchott/sunset-3.jpg", capacity: 2, beds: "1 lit king size", size: 30, pricePerNight: 4400, available: 3, amenities: ["Coffre-fort", "Bureau", "Réfrigérateur"] }
+    ]
+  },
+  {
+    id: "nkc07", name: "Hôtel Hiba", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 4, rating: 8.5, reviews: 0, discount: 0, featured: false,
+    address: "Nouakchott",
+    shortDescription: "Hôtel 4 étoiles avec restaurant, bar et chambres familiales.",
+    description: "L'Hôtel Hiba dispose d'un restaurant, d'un bar et d'un salon partagé. Ses hébergements climatisés offrent le Wi-Fi gratuit et une salle de bain privative. Les clients profitent d'un service d'étage, d'une réception 24 h/24 et d'un bureau de change. Les chambres comprennent un bureau, une télévision à écran plat, une armoire et une bouilloire ; certaines ont un balcon.",
+    facilities: ["wifi", "restaurant", "clim"],
+    images: ["hotels/nouakchott/hiba-1.jpg", "hotels/nouakchott/hiba-3.jpg", "hotels/nouakchott/hiba-4.jpg", "hotels/nouakchott/hiba-2.jpg", "hotels/nouakchott/hiba-5.jpg", "hotels/nouakchott/hiba-6.jpg"],
+    rooms: [
+      { id: "nkc07-r1", name: "Chambre Double", image: "hotels/nouakchott/hiba-3.jpg", capacity: 2, beds: "1 lit double", size: 24, pricePerNight: 3400, available: 5, amenities: ["Bureau", "Bouilloire"] },
+      { id: "nkc07-r2", name: "Chambre Confort", image: "hotels/nouakchott/hiba-5.jpg", capacity: 2, beds: "1 lit king size", size: 28, pricePerNight: 3900, available: 4, amenities: ["Balcon", "TV écran plat"] },
+      { id: "nkc07-r3", name: "Chambre Familiale", image: "hotels/nouakchott/hiba-4.jpg", capacity: 3, beds: "1 lit king + canapé", size: 34, pricePerNight: 4800, available: 2, amenities: ["Coin salon", "Non-fumeurs"] }
+    ]
+  },
+  {
+    id: "nkc08", name: "Hôtel Semiramis City Center", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Hôtel", stars: 4, rating: 8.5, reviews: 0, discount: 0, featured: false,
+    address: "À 1 km du Grand Marché, Nouakchott",
+    shortDescription: "Au centre-ville, à 1 km du Grand Marché, navette aéroport gratuite.",
+    description: "Ouvert en 2008, l'Hôtel Semiramis City Center se trouve à 1 km du Grand Marché. Les chambres offrent un balcon avec vue sur la ville, un coin salon, une télévision par satellite et une salle de bain avec baignoire ou douche, sèche-cheveux et articles de toilette. Petit-déjeuner continental, centre d'affaires, location de voitures, boutique de souvenirs et réception 24 h/24 (arabe, anglais, espagnol, français).",
+    facilities: ["wifi", "navette", "parking", "restaurant", "clim"],
+    images: ["hotels/nouakchott/semiramis-1.jpg", "hotels/nouakchott/semiramis-2.jpg", "hotels/nouakchott/semiramis-3.jpg", "hotels/nouakchott/semiramis-6.jpg", "hotels/nouakchott/semiramis-4.jpg", "hotels/nouakchott/semiramis-5.jpg"],
+    rooms: [
+      { id: "nkc08-r1", name: "Chambre Classique", image: "hotels/nouakchott/semiramis-2.jpg", capacity: 2, beds: "1 lit double", size: 24, pricePerNight: 3500, available: 6, amenities: ["Balcon vue ville", "TV satellite"] },
+      { id: "nkc08-r2", name: "Chambre Supérieure avec salon", image: "hotels/nouakchott/semiramis-3.jpg", capacity: 3, beds: "1 lit king + fauteuils", size: 32, pricePerNight: 4300, available: 3, amenities: ["Coin salon", "Bureau", "Baignoire"] }
+    ]
+  },
+  {
+    id: "nkc09", name: "Marrakech - Premium Suite", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Appartement", stars: 3, rating: 8.0, reviews: 0, discount: 0, featured: false,
+    address: "Nouakchott",
+    shortDescription: "Suites avec terrasse, piscine extérieure, jardin et restaurant.",
+    description: "Marrakech - Premium Suite propose le Wi-Fi gratuit, une piscine extérieure, un jardin et un restaurant. Les logements disposent d'une terrasse, de la climatisation, d'une télévision à écran plat et d'une salle de bain privative avec bidet et articles de toilette gratuits. Les serviettes et le linge de lit sont disponibles moyennant un supplément.",
+    facilities: ["wifi", "piscine", "parking", "restaurant", "clim"],
+    images: ["hotels/nouakchott/marrakech-suite-1.jpg", "hotels/nouakchott/marrakech-suite-2.jpg", "hotels/nouakchott/marrakech-suite-5.jpg", "hotels/nouakchott/marrakech-suite-3.jpg", "hotels/nouakchott/marrakech-suite-4.jpg", "hotels/nouakchott/marrakech-suite-6.jpg"],
+    rooms: [
+      { id: "nkc09-r1", name: "Suite Premium", image: "hotels/nouakchott/marrakech-suite-2.jpg", capacity: 2, beds: "1 lit king size", size: 35, pricePerNight: 3200, available: 4, amenities: ["Terrasse", "Climatisation"] },
+      { id: "nkc09-r2", name: "Suite Familiale avec salon", image: "hotels/nouakchott/marrakech-suite-5.jpg", capacity: 4, beds: "1 lit king + canapé-lit", size: 55, pricePerNight: 4500, available: 2, amenities: ["Salon", "Terrasse", "Non-fumeurs"] }
+    ]
+  },
+  {
+    id: "nkc10", name: "CasaHouse Apparts", city: "Nouakchott", country: "Mauritanie", source: "Umsiyeti",
+    category: "Appartement", stars: 3, rating: 8.0, reviews: 0, discount: 0, featured: false,
+    address: "Nouakchott",
+    shortDescription: "Appartements avec piscine intérieure et vue sur la mer.",
+    description: "CasaHouse Apparts propose le Wi-Fi gratuit, un parking privé gratuit et une piscine intérieure. Les logements comprennent une terrasse, la climatisation, une télévision et une salle de bain avec douche ; certains disposent d'un balcon ou d'un patio avec vue sur la mer. Petit-déjeuner buffet, à la carte ou continental sur place, jardin et salon partagé.",
+    facilities: ["wifi", "piscine", "navette", "parking", "clim"],
+    images: ["hotels/nouakchott/casahouse-1.jpg", "hotels/nouakchott/casahouse-3.jpg", "hotels/nouakchott/casahouse-5.jpg", "hotels/nouakchott/casahouse-4.jpg", "hotels/nouakchott/casahouse-2.jpg", "hotels/nouakchott/casahouse-6.jpg"],
+    rooms: [
+      { id: "nkc10-r1", name: "Studio Confort", image: "hotels/nouakchott/casahouse-3.jpg", capacity: 2, beds: "1 lit double", size: 28, pricePerNight: 2600, available: 4, amenities: ["Terrasse", "Climatisation"] },
+      { id: "nkc10-r2", name: "Appartement 2 chambres", image: "hotels/nouakchott/casahouse-5.jpg", capacity: 4, beds: "1 lit double + 2 lits simples", size: 70, pricePerNight: 4800, available: 2, amenities: ["Salon", "Balcon vue mer", "Coin repas"] }
+    ]
+  },
+  /* ---- Autres destinations : hôtels FICTIFS de démonstration ---- */
   {
     id: "h03", name: "Oasis de Chinguetti", city: "Chinguetti", country: "Mauritanie",
     category: "Auberge", stars: 3, rating: 9.0, reviews: 198, discount: 0, featured: true,
@@ -223,19 +338,6 @@ const HOTELS = [
       { id: "h13-r3", name: "Chambre Triple", image: "rooms/twin.jpg", capacity: 3, beds: "3 lits simples", size: 27, pricePerNight: 6000, available: 3, amenities: ["Wi-Fi", "Réfrigérateur"] }
     ]
   },
-  {
-    id: "h14", name: "Sahel Business Hotel", city: "Nouakchott", country: "Mauritanie",
-    category: "Hôtel", stars: 3, rating: 8.1, reviews: 275, discount: 0, featured: false,
-    address: "Avenue Gamal Abdel Nasser",
-    shortDescription: "Hôtel pratique au centre-ville, salles de réunion et piscine.",
-    description: "Le Sahel Business Hotel est pensé pour les voyageurs professionnels : centre d'affaires, salles de réunion équipées, Wi-Fi fibre et piscine pour se détendre le soir. Les ministères et le marché Capitale sont à quelques minutes.",
-    facilities: ["wifi", "piscine", "parking", "restaurant", "clim", "salle-sport"],
-    images: ["hotels/sahel-night-pool.jpg", "hotels/tower-resort.jpg", "hotels/grand-lobby.jpg", "hotels/fitness.jpg", "hotels/restaurant.jpg"],
-    rooms: [
-      { id: "h14-r1", name: "Chambre Business", image: "rooms/minimal.jpg", capacity: 1, beds: "1 lit double", size: 22, pricePerNight: 2800, available: 9, amenities: ["Bureau", "Wi-Fi fibre"] },
-      { id: "h14-r2", name: "Chambre Double Confort", image: "rooms/design.jpg", capacity: 2, beds: "1 lit queen size", size: 26, pricePerNight: 3500, available: 4, amenities: ["Minibar", "Bureau"] }
-    ]
-  }
 ];
 
 /* Prix « à partir de » = chambre la moins chère (calculé pour éviter les incohérences) */

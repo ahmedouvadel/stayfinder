@@ -2,7 +2,8 @@
 
 Mini-projet semestriel : **HTML5 · CSS3 · Bootstrap 5 · JavaScript · UX/UI Design**
 
-> ⚠️ Projet académique de démonstration. Les hôtels, avis et prix sont **fictifs**.
+> ⚠️ Projet académique de démonstration : aucune réservation ni aucun paiement réels.
+> Les **10 hôtels de Nouakchott** sont de vrais établissements : nom, étoiles, description, équipements et photos viennent de leurs fiches sur [Umsiyeti](https://www.umsiyeti.com/en/hotels/nouakchott). Leurs notes, chambres, prix et disponibilités sont **indicatifs**. Les hôtels des autres villes et les avis clients sont **fictifs**.
 > Aucune réservation ni aucun paiement réel n'est effectué.
 
 ---
@@ -33,12 +34,12 @@ Bootstrap et Bootstrap Icons sont copiés **localement** dans `assets/vendor/` :
 stayfinder/
 ├── index.html              Accueil : hero, recherche, destinations, vedettes, offres, avis, FAQ, newsletter
 ├── hotels.html             Liste des hôtels : filtres + tri
-├── hotel-details.html      Fiche hôtel (?id=h01) : galerie, équipements, chambres, réservation
+├── hotel-details.html      Fiche hôtel (?id=nkc01) : galerie, équipements, chambres, réservation
 ├── reservation.html        Récapitulatif, options, coordonnées, paiement (démo)
 ├── confirmation.html       Billet de réservation (?ref=SF-2027-XXXXXX), impression
 ├── mes-reservations.html   Mon espace : réservations (annulation) et favoris
 ├── assets/
-│   ├── images/             hero/, destinations/, hotels/, rooms/ (photos Unsplash locales)
+│   ├── images/             hero/, destinations/, hotels/ (dont hotels/nouakchott/), rooms/
 │   ├── icons/favicon.svg   Logo / favicon
 │   └── vendor/             Bootstrap 5.3.3 + Bootstrap Icons 1.11.3
 ├── css/
@@ -46,7 +47,7 @@ stayfinder/
 │   ├── components.css      Composants (cartes, galerie, chambres, billet…)
 │   └── responsive.css      Tablette / smartphone + impression
 ├── js/
-│   ├── data.js             Données : 14 hôtels, 32 chambres, destinations, avis, règles tarifaires
+│   ├── data.js             Données : 21 hôtels (10 à Nouakchott), 50 chambres, destinations, avis, règles tarifaires
 │   ├── storage.js          Accès au localStorage
 │   ├── utils.js            Formatage, dates, calcul du prix, toasts
 │   ├── favorites.js        Favoris (ajout / retrait, compteur)
@@ -141,5 +142,6 @@ Exemple vérifié : Riad Safran, Suite Atlas, 4 nuits, 3 personnes, petit-déjeu
 
 ## 8. Crédits
 
-Photos : [Unsplash](https://unsplash.com) (licence Unsplash, usage libre), redimensionnées localement.
+Photos des hôtels de Nouakchott (`assets/images/hotels/nouakchott/`) : fiches des établissements sur [Umsiyeti](https://www.umsiyeti.com/en/hotels/nouakchott).
+Autres photos : [Unsplash](https://unsplash.com) (licence Unsplash, usage libre), redimensionnées localement.
 Icônes : Bootstrap Icons (MIT). Polices : Fraunces & Inter (Google Fonts, OFL).

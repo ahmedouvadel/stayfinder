@@ -43,28 +43,36 @@ function renderHeader() {
         (h.discount ? '<span class="sf-badge-offer position-static">Offre -' + h.discount + " %</span>" : "") +
       "</div>" +
       '<h1 class="sf-page-title mb-2">' + escapeHTML(h.name) + "</h1>" +
-      '<p class="text-muted mb-0"><i class="bi bi-geo-alt"></i> ' + h.address + ", " + h.city + ", " + h.country + "</p>" +
+      '<p class="text-muted mb-0"><i class="bi bi-geo-alt"></i> ' + (h.address && h.address !== h.city ? h.address + ", " : "") + h.city + ", " + h.country + "</p>" +
     "</div>" +
     '<div class="d-flex align-items-center gap-3">' +
       '<div class="sf-rating-block">' +
         '<span class="sf-rating sf-rating--lg">' + h.rating.toFixed(1) + "</span>" +
-        "<span><strong>" + ratingLabel(h.rating) + "</strong><br><small class=\"text-muted\">" + h.reviews + " avis vérifiés</small></span>" +
+        "<span><strong>" + ratingLabel(h.rating) + "</strong><br><small class=\"text-muted\">" + reviewsText(h, "avis vérifiés") + "</small></span>" +
       "</div>" +
       '<button type="button" class="btn btn-sf-outline sf-fav-btn sf-fav-btn--text' + (isFavorite(h.id) ? " is-active" : "") + '" data-favorite="' + h.id + '">' +
         '<i class="bi ' + (isFavorite(h.id) ? "bi-heart-fill" : "bi-heart") + '" aria-hidden="true"></i> ' +
         '<span class="sf-fav-text">' + (isFavorite(h.id) ? "Dans vos favoris" : "Ajouter aux favoris") + "</span>" +
       "</button>" +
     "</div>";
+
+  // Hôtels réels : rappel de l'origine des informations et du caractère indicatif des prix
+  if (h.source) {
+    document.getElementById("hotelHeader").insertAdjacentHTML("afterend",
+      '<p class="sf-notice mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Nom, description, équipements et photos issus de la fiche ' + h.source + ' de cet hôtel. Note, chambres, prix et disponibilités sont indicatifs (démonstration) : aucune réservation réelle n\'est effectuée.</span></p>');
+  }
 }
 
 /* ---------- Galerie (grille de 5 photos) ---------- */
 function renderGallery() {
   const gallery = document.getElementById("hotelGallery");
-  gallery.innerHTML = currentHotel.images.map(function (src, i) {
+  // La grille affiche 5 photos au maximum ; la lightbox les montre toutes
+  const shown = currentHotel.images.slice(0, 5);
+  gallery.innerHTML = shown.map(function (src, i) {
     return '<button type="button" class="sf-gallery__item' + (i === 0 ? " sf-gallery__item--main" : "") + '" data-index="' + i + '"' +
       ' aria-label="Agrandir la photo ' + (i + 1) + '">' +
       '<img src="' + src + '" alt="' + escapeHTML(currentHotel.name) + " — photo " + (i + 1) + '"' + (i > 0 ? ' loading="lazy"' : "") + ">" +
-      (i === currentHotel.images.length - 1 ? '<span class="sf-gallery__more"><i class="bi bi-grid-3x3-gap"></i> Voir les ' + currentHotel.images.length + " photos</span>" : "") +
+      (i === shown.length - 1 ? '<span class="sf-gallery__more"><i class="bi bi-grid-3x3-gap"></i> Voir les ' + currentHotel.images.length + " photos</span>" : "") +
       "</button>";
   }).join("");
   gallery.addEventListener("click", function (event) {

@@ -55,7 +55,7 @@ function hotelCardHTML(hotel, variant) {
           renderStars(hotel.stars) +
           '<span class="sf-rating">' + hotel.rating.toFixed(1) + "</span>" +
           '<span class="sf-rating-label">' + ratingLabel(hotel.rating) + "</span>" +
-          '<span class="text-muted small">· ' + hotel.reviews + " avis</span>" +
+          '<span class="text-muted small">· ' + reviewsText(hotel, "avis") + "</span>" +
         "</div>" +
         (horizontal ? '<p class="sf-hotel-card__desc">' + escapeHTML(hotel.shortDescription) + "</p>" : "") +
         '<ul class="sf-facility-icons">' + facilities + "</ul>" +

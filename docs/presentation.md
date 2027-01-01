@@ -36,7 +36,7 @@ Technologies imposées : HTML5 · CSS3 · Bootstrap 5 · JavaScript · UX/UI.
 ## 5. Architecture
 
 - 6 pages HTML, 3 feuilles CSS (base / composants / responsive), 10 fichiers JS (un par responsabilité).
-- Données structurées dans `data.js` (14 hôtels, 32 chambres).
+- Données structurées dans `data.js` (21 hôtels dont 10 vrais hôtels de Nouakchott issus d'Umsiyeti, 50 chambres).
 - Passage d'informations entre pages : paramètres d'URL + `localStorage`.
 
 ## 6. HTML5 et CSS3

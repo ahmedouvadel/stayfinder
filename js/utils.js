@@ -112,6 +112,12 @@ function ratingLabel(rating) {
   return "Bien";
 }
 
+/* Nombre d'avis, ou origine des informations pour les hôtels réels (sans avis) */
+function reviewsText(hotel, word) {
+  if (hotel.reviews > 0) return hotel.reviews + " " + word;
+  return hotel.source ? "Note indicative · source " + hotel.source : "Note indicative";
+}
+
 function getHotelById(id) {
   return HOTELS.find(function (h) { return h.id === id; });
 }

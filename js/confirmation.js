@@ -30,7 +30,7 @@ document.addEventListener("DOMContentLoaded", function () {
       '<p class="sf-eyebrow mb-1">' + booking.city + ", " + booking.country + "</p>" +
       '<h2 class="h4 mb-1">' + escapeHTML(booking.hotelName) + "</h2>" +
       '<p class="mb-0 text-muted">' + escapeHTML(booking.roomName) + " · " + booking.rooms + " chambre" + (booking.rooms > 1 ? "s" : "") + "</p>" +
-      (hotel ? '<p class="mb-0 small text-muted"><i class="bi bi-geo-alt"></i> ' + hotel.address + "</p>" : "") +
+      (hotel ? '<p class="mb-0 small text-muted"><i class="bi bi-geo-alt"></i> ' + (hotel.address === hotel.city ? hotel.city + ", " + hotel.country : hotel.address) + "</p>" : "") +
     "</div>";
 
   document.getElementById("ticketDates").innerHTML =
