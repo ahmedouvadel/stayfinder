@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StayFinder — Réservez l'hôtel idéal en Mauritanie et dans le monde</title>
+  <meta name="description" content="StayFinder : trouvez, comparez et réservez des hôtels à Nouakchott, Chinguetti, Nouadhibou, Marrakech, Paris ou Dubaï. Projet académique de démonstration.">
+  <meta name="keywords" content="réservation hôtel, Nouakchott, Mauritanie, hôtels, séjour, StayFinder">
+  <meta property="og:title" content="StayFinder — Réservation d'hôtels">
+  <meta property="og:description" content="Comparez les prix et les avis, puis réservez en quelques clics.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0F2A3D">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-sf-dark" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== Navigation ===== -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top sf-navbar" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand sf-brand" href="index.html">
+          <img class="sf-brand__mark" src="assets/icons/favicon.svg" alt="" width="36" height="36"><span class="sf-brand__text">Stay<span>Finder</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html">Hôtels</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#destinations">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#offres">Offres</a></li>
+            <li class="nav-item"><a class="nav-link" href="mes-reservations.html">Mes réservations <span class="sf-nav-badge sf-booking-count d-none">0</span></a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-sf-outline" href="mes-reservations.html#favoris" aria-label="Mes favoris">
+              <i class="bi bi-heart" aria-hidden="true"></i> Favoris <span class="sf-nav-badge sf-fav-count d-none">0</span>
+            </a>
+            <a class="btn btn-sf-dark" href="hotels.html">Réserver</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- ===== Hero ===== -->
+    <section class="sf-hero" aria-labelledby="heroTitle">
+      <div class="sf-hero__bg" role="img" aria-label="Piscine d'un resort au coucher du soleil"></div>
+      <div class="container">
+        <p class="sf-kicker">Hôtels sélectionnés avec soin</p>
+        <h1 id="heroTitle">Votre prochain séjour, <em>du Sahara</em> à l'Atlantique.</h1>
+        <p class="sf-hero__lead mt-3">Comparez les prix, les avis et les équipements, puis réservez en quelques clics — sans frais cachés.</p>
+        <ul class="sf-hero-stats" id="heroStats" aria-label="StayFinder en chiffres"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Formulaire de recherche ===== -->
+    <section class="sf-search" id="recherche" aria-label="Rechercher un hôtel">
+      <div class="container">
+        <form class="sf-search__panel" id="searchForm" novalidate>
+          <h2 class="sf-search__title"><i class="bi bi-search me-1" aria-hidden="true"></i> Où souhaitez-vous séjourner ?</h2>
+          <div class="row g-3 align-items-end">
+            <div class="col-12 col-lg-3">
+              <label class="form-label" for="searchDestination">Destination</label>
+              <div class="input-icon">
+                <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                <input class="form-control" type="text" id="searchDestination" name="destination" list="destinationList" placeholder="Ville, pays ou hôtel" autocomplete="off">
+                <datalist id="destinationList"></datalist>
+              </div>
+            </div>
+            <div class="col-6 col-lg-2">
+              <label class="form-label" for="searchCheckIn">Arrivée</label>
+              <input class="form-control" type="date" id="searchCheckIn" name="checkIn" required>
+            </div>
+            <div class="col-6 col-lg-2">
+              <label class="form-label" for="searchCheckOut">Départ</label>
+              <input class="form-control" type="date" id="searchCheckOut" name="checkOut" required>
+            </div>
+            <div class="col-6 col-lg-2">
+              <label class="form-label" for="searchGuests">Voyageurs</label>
+              <div class="input-icon">
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <select class="form-select" id="searchGuests" name="guests">
+                  <option value="1">1 voyageur</option>
+                  <option value="2">2 voyageurs</option>
+                  <option value="3">3 voyageurs</option>
+                  <option value="4">4 voyageurs</option>
+                  <option value="5">5 voyageurs</option>
+                  <option value="6">6 voyageurs</option>
+                  <option value="8">8 voyageurs</option>
+                </select>
+              </div>
+            </div>
+            <div class="col-6 col-lg-1">
+              <label class="form-label" for="searchRooms">Chambres</label>
+              <select class="form-select" id="searchRooms" name="rooms">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+              </select>
+            </div>
+            <div class="col-12 col-lg-2 d-grid">
+              <button class="btn btn-sf-primary btn-lg" type="submit"><i class="bi bi-search me-1" aria-hidden="true"></i> Rechercher</button>
+            </div>
+          </div>
+          <p class="sf-alert-inline mt-3 mb-0 d-none" id="searchError" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Destinations populaires ===== -->
+    <section class="sf-section" id="destinations" aria-labelledby="destTitle">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 sf-section-head mw-100">
+          <div>
+            <p class="sf-kicker">Inspiration</p>
+            <h2 id="destTitle">Destinations populaires</h2>
+            <p>De la corniche de Nouakchott aux ruelles de Marrakech, choisissez votre prochaine escale.</p>
+          </div>
+          <a class="btn btn-sf-outline" href="hotels.html">Toutes les destinations <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="sf-destinations" id="destinationsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== Hôtels en vedette ===== -->
+    <section class="sf-section sf-section--white" aria-labelledby="featuredTitle">
+      <div class="container">
+        <div class="sf-section-head">
+          <p class="sf-kicker">Coups de cœur</p>
+          <h2 id="featuredTitle">Hôtels en vedette</h2>
+          <p>Les établissements les mieux notés par nos voyageurs ce mois-ci.</p>
+        </div>
+        <div class="row g-4" id="featuredHotels"></div>
+        <div class="text-center mt-5">
+          <a class="btn btn-sf-dark btn-lg" href="hotels.html">Voir tous les hôtels</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Offres spéciales ===== -->
+    <section class="sf-section sf-offers" id="offres" aria-labelledby="offersTitle">
+      <div class="container position-relative">
+        <div class="sf-section-head">
+          <p class="sf-kicker">Offres limitées</p>
+          <h2 id="offersTitle">Offres spéciales</h2>
+          <p>Des réductions appliquées automatiquement au moment de la réservation.</p>
+        </div>
+        <div class="row g-4" id="offersList"></div>
+      </div>
+    </section>
+
+    <!-- ===== Pourquoi StayFinder ===== -->
+    <section class="sf-section" aria-labelledby="whyTitle">
+      <div class="container">
+        <div class="sf-section-head sf-section-head--center">
+          <p class="sf-kicker">Nos engagements</p>
+          <h2 id="whyTitle">Pourquoi choisir StayFinder ?</h2>
+          <p>Une expérience de réservation pensée pour être simple, claire et rassurante.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="sf-feature">
+              <div class="sf-feature__icon"><i class="bi bi-tags" aria-hidden="true"></i></div>
+              <h3>Prix transparents</h3>
+              <p>Taxes et frais affichés avant la confirmation. Le total est calculé automatiquement.</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="sf-feature">
+              <div class="sf-feature__icon"><i class="bi bi-patch-check" aria-hidden="true"></i></div>
+              <h3>Avis vérifiés</h3>
+              <p>Notes sur 10 et nombre d'avis pour comparer les hôtels en toute confiance.</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="sf-feature">
+              <div class="sf-feature__icon"><i class="bi bi-lightning-charge" aria-hidden="true"></i></div>
+              <h3>Réservation rapide</h3>
+              <p>Trois étapes seulement : choisir, renseigner ses coordonnées, confirmer.</p>
+            </article>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3 reveal">
+            <article class="sf-feature">
+              <div class="sf-feature__icon"><i class="bi bi-phone" aria-hidden="true"></i></div>
+              <h3>Partout avec vous</h3>
+              <p>Une interface adaptée au téléphone, à la tablette et à l'ordinateur.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Avis clients (carrousel Bootstrap) ===== -->
+    <section class="sf-section sf-section--white sf-testimonials" aria-labelledby="testiTitle">
+      <div class="container">
+        <div class="sf-section-head sf-section-head--center">
+          <p class="sf-kicker">Ils nous font confiance</p>
+          <h2 id="testiTitle">Avis de nos voyageurs</h2>
+        </div>
+        <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="6000">
+          <div class="carousel-indicators" id="testimonialsIndicators"></div>
+          <div class="carousel-inner" id="testimonialsInner"></div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i><span class="visually-hidden">Avis précédent</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="next">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i><span class="visually-hidden">Avis suivant</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ (accordéon Bootstrap) ===== -->
+    <section class="sf-section sf-faq" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+          <div class="col-12 col-lg-4">
+            <p class="sf-kicker">Questions fréquentes</p>
+            <h2 id="faqTitle">Tout savoir avant de réserver</h2>
+            <p class="text-muted">StayFinder est un projet académique : aucune réservation ni aucun paiement réel n'est effectué.</p>
+          </div>
+          <div class="col-12 col-lg-8">
+            <div class="accordion" id="faqAccordion">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">Comment le prix total est-il calculé ?</button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Prix de la chambre × nombre de nuits × nombre de chambres, moins l'éventuelle offre spéciale, plus la taxe de séjour (5 %), les frais de service (500 MRU) et les options choisies comme le petit-déjeuner.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">Où retrouver mes réservations ?</button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Dans l'onglet « Mes réservations ». Elles sont enregistrées dans votre navigateur (localStorage) et restent disponibles après fermeture de la page.</div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Puis-je annuler une réservation ?</button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body">Oui, tant que le séjour n'est pas terminé : ouvrez « Mes réservations » puis cliquez sur « Annuler ».</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Newsletter ===== -->
+    <section class="sf-section pt-0" aria-labelledby="newsTitle">
+      <div class="container">
+        <div class="sf-newsletter reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-12 col-lg-6">
+              <h2 id="newsTitle" class="mb-2">Recevez nos meilleures offres</h2>
+              <p class="mb-0 opacity-75">Une sélection d'hôtels et de réductions exclusives, une fois par mois.</p>
+            </div>
+            <div class="col-12 col-lg-6">
+              <form id="newsletterForm" class="d-flex flex-column flex-sm-row gap-2" novalidate>
+                <label class="visually-hidden" for="newsletterEmail">Adresse e-mail</label>
+                <div class="flex-grow-1">
+                  <input class="form-control" type="email" id="newsletterEmail" name="email" placeholder="votre@email.com" required>
+                  <div class="invalid-feedback text-white">Veuillez saisir une adresse e-mail valide.</div>
+                </div>
+                <button class="btn btn-sf-primary align-self-start" type="submit">S'abonner</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer class="sf-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-4">
+          <a class="sf-brand mb-3" href="index.html"><img class="sf-brand__mark" src="assets/icons/favicon.svg" alt="" width="36" height="36"><span class="sf-brand__text">Stay<span>Finder</span></span></a>
+          <p>La plateforme pour trouver et réserver l'hôtel qui vous ressemble, en Mauritanie et dans le monde.</p>
+        </div>
+        <nav class="col-6 col-lg-2" aria-label="Explorer">
+          <h3>Explorer</h3>
+          <ul>
+            <li><a href="hotels.html">Tous les hôtels</a></li>
+            <li><a href="index.html#destinations">Destinations</a></li>
+            <li><a href="index.html#offres">Offres spéciales</a></li>
+          </ul>
+        </nav>
+        <nav class="col-6 col-lg-3" aria-label="Destinations">
+          <h3>Destinations</h3>
+          <ul>
+            <li><a href="hotels.html?dest=Nouakchott">Nouakchott</a></li>
+            <li><a href="hotels.html?dest=Chinguetti">Chinguetti</a></li>
+            <li><a href="hotels.html?dest=Marrakech">Marrakech</a></li>
+            <li><a href="hotels.html?dest=Paris">Paris</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 col-lg-3" aria-label="Mon compte">
+          <h3>Mon espace</h3>
+          <ul>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+            <li><a href="mes-reservations.html#favoris">Mes favoris</a></li>
+            <li><a href="index.html#recherche">Nouvelle recherche</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sf-footer__bottom d-flex flex-column flex-md-row justify-content-between gap-3">
+        <span>© <span class="sf-year">2027</span> StayFinder — Mini-projet académique HTML5 · CSS3 · Bootstrap 5 · JavaScript</span>
+        <span class="sf-disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i> Hôtels fictifs : aucune réservation ni paiement réels.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservation confirmée | StayFinder</title>
+  <meta name="description" content="Confirmation et récapitulatif de votre réservation StayFinder.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0F2A3D">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="confirmation">
+  <a class="visually-hidden-focusable position-absolute top-0 start-0 m-2 btn btn-sf-dark" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== Navigation ===== -->
+  <header>
+    <nav class="navbar navbar-expand-lg sticky-top sf-navbar" aria-label="Navigation principale">
+      <div class="container">
+        <a class="navbar-brand sf-brand" href="index.html">
+          <img class="sf-brand__mark" src="assets/icons/favicon.svg" alt="" width="36" height="36"><span class="sf-brand__text">Stay<span>Finder</span></span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+            <li class="nav-item"><a class="nav-link" href="hotels.html">Hôtels</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#destinations">Destinations</a></li>
+            <li class="nav-item"><a class="nav-link" href="index.html#offres">Offres</a></li>
+            <li class="nav-item"><a class="nav-link" href="mes-reservations.html">Mes réservations <span class="sf-nav-badge sf-booking-count d-none">0</span></a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-2">
+            <a class="btn btn-sf-outline" href="mes-reservations.html#favoris" aria-label="Mes favoris">
+              <i class="bi bi-heart" aria-hidden="true"></i> Favoris <span class="sf-nav-badge sf-fav-count d-none">0</span>
+            </a>
+            <a class="btn btn-sf-dark" href="hotels.html">Réserver</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    <!-- Référence inconnue -->
+    <section class="container py-5 d-none" id="confirmationEmpty">
+      <div class="sf-empty-state">
+        <i class="bi bi-receipt" aria-hidden="true"></i>
+        <h1 class="h2">Réservation introuvable</h1>
+        <p>Cette référence ne correspond à aucune réservation enregistrée dans ce navigateur.</p>
+        <a class="btn btn-sf-primary" href="mes-reservations.html">Voir mes réservations</a>
+      </div>
+    </section>
+
+    <section class="py-5" id="confirmationContent">
+      <div class="container sf-narrow">
+        <ol class="sf-steps justify-content-center sf-no-print" aria-label="Étapes de la réservation">
+          <li class="is-done">Choix de l'hôtel</li>
+          <li class="is-done">Vos coordonnées</li>
+          <li class="is-current" aria-current="step">Confirmation</li>
+        </ol>
+
+        <div class="text-center mb-5">
+          <div class="sf-confirm-icon" id="confirmIcon" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M13 25l7 7 15-16"/></svg>
+          </div>
+          <h1 class="sf-page-title" id="confirmTitle">Votre réservation est confirmée !</h1>
+          <p class="text-muted lead mb-0" id="confirmLead"></p>
+        </div>
+
+        <!-- Billet de réservation -->
+        <article class="sf-ticket" aria-labelledby="refLabel">
+          <header class="sf-ticket__head">
+            <div>
+              <span class="d-block small opacity-75" id="refLabel">Référence de réservation</span>
+              <span class="sf-ref" id="bookingRef"></span>
+            </div>
+            <a class="sf-brand" href="index.html"><img class="sf-brand__mark" src="assets/icons/favicon.svg" alt="" width="36" height="36"><span class="sf-brand__text">Stay<span>Finder</span></span></a>
+          </header>
+
+          <div class="sf-ticket__section">
+            <div class="sf-ticket-hotel" id="ticketHotel"></div>
+          </div>
+          <div class="sf-ticket__section pt-0">
+            <div class="sf-ticket-dates" id="ticketDates"></div>
+          </div>
+
+          <div class="sf-ticket__divider" aria-hidden="true"></div>
+
+          <div class="sf-ticket__section">
+            <div class="row g-4">
+              <div class="col-12 col-md-6">
+                <h2 class="sf-filter-title">Client</h2>
+                <div id="ticketCustomer"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <h2 class="sf-filter-title">Montant</h2>
+                <div id="ticketPrice"></div>
+              </div>
+            </div>
+            <p class="small text-muted mt-4 mb-0">Réservation effectuée le <span id="bookedOn"></span>. Document de démonstration sans valeur contractuelle.</p>
+          </div>
+        </article>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-center gap-2 mt-4 sf-no-print">
+          <button class="btn btn-sf-dark btn-lg" type="button" id="printBtn"><i class="bi bi-printer" aria-hidden="true"></i> Imprimer la réservation</button>
+          <a class="btn btn-sf-outline btn-lg" href="mes-reservations.html"><i class="bi bi-list-ul" aria-hidden="true"></i> Mes réservations</a>
+          <a class="btn btn-sf-primary btn-lg" href="index.html"><i class="bi bi-house" aria-hidden="true"></i> Retour à l'accueil</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Pied de page ===== -->
+  <footer class="sf-footer">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-4">
+          <a class="sf-brand mb-3" href="index.html"><img class="sf-brand__mark" src="assets/icons/favicon.svg" alt="" width="36" height="36"><span class="sf-brand__text">Stay<span>Finder</span></span></a>
+          <p>La plateforme pour trouver et réserver l'hôtel qui vous ressemble, en Mauritanie et dans le monde.</p>
+        </div>
+        <nav class="col-6 col-lg-2" aria-label="Explorer">
+          <h3>Explorer</h3>
+          <ul>
+            <li><a href="hotels.html">Tous les hôtels</a></li>
+            <li><a href="index.html#destinations">Destinations</a></li>
+            <li><a href="index.html#offres">Offres spéciales</a></li>
+          </ul>
+        </nav>
+        <nav class="col-6 col-lg-3" aria-label="Destinations">
+          <h3>Destinations</h3>
+          <ul>
+            <li><a href="hotels.html?dest=Nouakchott">Nouakchott</a></li>
+            <li><a href="hotels.html?dest=Chinguetti">Chinguetti</a></li>
+            <li><a href="hotels.html?dest=Marrakech">Marrakech</a></li>
+            <li><a href="hotels.html?dest=Paris">Paris</a></li>
+          </ul>
+        </nav>
+        <nav class="col-12 col-lg-3" aria-label="Mon compte">
+          <h3>Mon espace</h3>
+          <ul>
+            <li><a href="mes-reservations.html">Mes réservations</a></li>
+            <li><a href="mes-reservations.html#favoris">Mes favoris</a></li>
+            <li><a href="index.html#recherche">Nouvelle recherche</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="sf-footer__bottom d-flex flex-column flex-md-row justify-content-between gap-3">
+        <span>© <span class="sf-year">2027</span> StayFinder — Mini-projet académique HTML5 · CSS3 · Bootstrap 5 · JavaScript</span>
+        <span class="sf-disclaimer"><i class="bi bi-info-circle" aria-hidden="true"></i> Hôtels fictifs : aucune réservation ni paiement réels.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/utils.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/confirmation.js" defer></script>
+</body>
+</html>
