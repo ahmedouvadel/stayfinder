@@ -55,12 +55,6 @@ function renderHeader() {
         '<span class="sf-fav-text">' + (isFavorite(h.id) ? "Dans vos favoris" : "Ajouter aux favoris") + "</span>" +
       "</button>" +
     "</div>";
-
-  // Hôtels réels : rappel de l'origine des informations et du caractère indicatif des prix
-  if (h.source) {
-    document.getElementById("hotelHeader").insertAdjacentHTML("afterend",
-      '<p class="sf-notice mb-4"><i class="bi bi-info-circle" aria-hidden="true"></i><span>Nom, description, équipements et photos issus de la fiche ' + h.source + ' de cet hôtel. Note, chambres, prix et disponibilités sont indicatifs (démonstration) : aucune réservation réelle n\'est effectuée.</span></p>');
-  }
 }
 
 /* ---------- Galerie (grille de 5 photos) ---------- */
